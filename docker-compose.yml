@@ -1,0 +1,29 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:16
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: bancodb
+      POSTGRES_USER: banking
+      POSTGRES_PASSWORD: banking123
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  app:
+    build: ./backend
+    ports:
+      - "3001:3001"
+    depends_on:
+      - postgres
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: bancodb
+      DB_USER: banking
+      DB_PASSWORD: banking123
+      PORT: 3001
+
+volumes:
+  pgdata:
